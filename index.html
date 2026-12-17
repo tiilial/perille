@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perille – tietosuojaseloste</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 18px 48px; line-height: 1.55; color: #16202b; }
+  h1 { color: #0D3B66; font-size: 1.6rem; }
+  h2 { color: #0D3B66; font-size: 1.15rem; margin-top: 1.8em; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid #e1e6ec; }
+  .muted { color: #5c6b7a; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<h1>Perille – tietosuojaseloste</h1>
+<p class="muted">Päivitetty 17.12.2026</p>
+
+<p>Perille on junien ja paikallisliikenteen aikataulu- ja karttasovellus. Sovellus ei ole minkään liikennöitsijän
+(esim. VR, HSL, Föli) virallinen sovellus.</p>
+
+<h2>Lyhyesti</h2>
+<ul>
+  <li>Sovelluksessa ei ole käyttäjätiliä, mainoksia eikä analytiikkaa.</li>
+  <li>Kehittäjä ei kerää, tallenna eikä myy henkilötietoja.</li>
+  <li>Sijaintia käytetään vain, kun annat siihen luvan, ja vain sovelluksen ollessa auki.</li>
+  <li>Suosikit, asetukset ja viimeksi käytetyt paikat tallentuvat vain laitteellesi.</li>
+</ul>
+
+<h2>Sijainti</h2>
+<p>Jos sallit sijainnin käytön, sovellus käyttää sitä:</p>
+<ul>
+  <li>lähimpien asemien ja pysäkkien näyttämiseen</li>
+  <li>kartan keskittämiseen kohdallesi</li>
+  <li>reittihaun lähtöpaikkana ("Oma sijainti")</li>
+  <li>osoitehaun tulosten järjestämiseen lähimmät ensin.</li>
+</ul>
+<p>Lähimpien pysäkkien haussa, osoitehaussa ja reittihaussa koordinaatit lähetetään salattuna (HTTPS) Digitransit-rajapintaan,
+joka palauttaa hakutuloksen. Sovellus ei tallenna sijaintihistoriaa eikä käytä sijaintia taustalla.
+Sijainnin käytön voi poistaa sovelluksen asetuksista tai laitteen asetuksista, jolloin paikkakunnan voi valita itse.
+Junien asematiedot lasketaan laitteella, eikä sijaintia lähetetä junarajapintaan.</p>
+
+<h2>Lähtövahdit ja ilmoitukset</h2>
+<p>Jos laitat lähdölle vahdin, sovellus tarkistaa sen ajantasaisen lähtöajan taustalla Digitransitista ja näyttää ilmoituksen.
+Tarkistuksessa lähetetään vain pysäkin ja vuoron tunnukset, ei sijaintia. Ilmoitukset näytetään vain, jos sallit ne.
+Vahdit tallentuvat laitteelle ja poistuvat lähdön jälkeen.</p>
+
+<h2>Laitteelle tallennettavat tiedot</h2>
+<p>Asetukset (esim. teema ja paikkakunta), suosikkiasemat, -pysäkit ja -linjat sekä reittihaun viimeksi käytetyt paikat
+tallentuvat vain laitteen omaan sovellusmuistiin. Ne poistuvat, kun poistat sovelluksen tai tyhjennät sen tiedot.</p>
+
+<h2>Kolmannen osapuolen palvelut</h2>
+<p>Sovellus hakee tietoja suoraan seuraavista avoimista palveluista. Palvelut näkevät laitteesi IP-osoitteen
+ja tekemäsi haun, kuten mikä tahansa verkkosivu, ja käsittelevät tietoja omien käytäntöjensä mukaisesti.</p>
+<table>
+  <tr><th>Palvelu</th><th>Mihin</th><th>Mitä lähetetään</th></tr>
+  <tr><td>Digitransit (HSL, Fintraffic, Waltti)</td><td>Pysäkit, aikataulut, osoitehaku, reittihaku</td><td>Hakusanat, pysäkki- ja linjatunnukset sekä koordinaatit yllä kuvatuissa hauissa</td></tr>
+  <tr><td>Digitraffic (Fintraffic)</td><td>Junien aikataulut ja sijainnit</td><td>Asema- ja junatunnukset</td></tr>
+  <tr><td>Digitransitin ja HSL:n MQTT-palvelut</td><td>Ajoneuvojen reaaliaikaiset sijainnit</td><td>Kartalla näkyvä alue (karkeina ruutuina)</td></tr>
+  <tr><td>OpenFreeMap</td><td>Taustakartta</td><td>Kartalla näkyvän alueen karttaruudut</td></tr>
+</table>
+
+<h2>Vastuunrajaus</h2>
+<p>Perille on maksuton, ja se tarjotaan sellaisenaan ilman takuuta. Aikataulut, ennusteet ja ajoneuvojen sijainnit tulevat
+kolmansien osapuolten avoimista rajapinnoista, ja niissÃ¤ voi olla virheitÃ¤, viiveitÃ¤ tai katkoja, eikÃ¤ sovellus vÃ¤lttÃ¤mÃ¤ttÃ¤ aina toimi.
+KehittÃ¤jÃ¤ ei vastaa tietojen oikeellisuudesta, sovelluksen saatavuudesta eikÃ¤ niiden kÃ¤ytÃ¶stÃ¤ aiheutuvista vahingoista,
+kuten myÃ¶hÃ¤stymisistÃ¤. Tarkista tÃ¤rkeÃ¤t lÃ¤hdÃ¶t tarvittaessa liikennÃ¶itsijÃ¤n virallisesta palvelusta.</p>
+
+<h2>Lapset</h2>
+<p>Sovellusta ei ole suunnattu alle 13-vuotiaille, eikä se kerää tietoja kenestäkään.</p>
+
+<h2>Muutokset ja yhteydenotot</h2>
+<p>Muutokset päivitetään tälle sivulle. Kysymykset: <strong><a href="mailto:at.fun@outlook.com">at.fun@outlook.com</a></strong></p>
+
+<hr>
+<h2 lang="en">Privacy policy (English summary)</h2>
+<p lang="en">Perille has no accounts, ads or analytics, and the developer does not collect, store or sell personal data.
+With your permission, your location is used only while the app is open: to show nearby stations and stops, centre the map,
+and as the starting point for route and address search. For those searches, coordinates are sent over HTTPS to the
+Digitransit API and are not stored by the app. Settings, favourites and recent places are stored only on your device.
+The app fetches data directly from Digitransit, Digitraffic, the Digitransit/HSL real-time MQTT services and OpenFreeMap,
+which see your IP address and requests. Departure watches check the chosen departure in the background
+(stop and trip IDs only, no location) and show a notification. Contact: <strong><a href="mailto:at.fun@outlook.com">at.fun@outlook.com</a></strong></p>
+
+<h2 lang="en">Disclaimer</h2>
+<p lang="en">Perille is free and provided "as is", without any warranty. Timetables, predictions and vehicle locations come from
+open third-party APIs and may contain errors, delays or outages, and the app may not always work. The developer is not liable for the
+accuracy of the information, for the availability of the app, or for any loss arising from their use, such as missed departures.
+When it matters, check your departure from the operator's official service.</p>
+</body>
+</html>
