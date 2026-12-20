@@ -54,14 +54,15 @@ tallentuvat vain laitteen omaan sovellusmuistiin. Ne poistuvat, kun poistat sove
 <p>Sovellus hakee tietoja suoraan seuraavista avoimista palveluista. Palvelut näkevät laitteesi IP-osoitteen
 ja tekemäsi haun, kuten mikä tahansa verkkosivu, ja käsittelevät tietoja omien käytäntöjensä mukaisesti. Lentoaikataulut haetaan Perillen oman välityspalvelun (Perille.Api, Microsoft Azure) kautta, koska Finavian
 rajapinnan avainta ei voi sijoittaa sovellukseen. Välityspalvelu näkee IP-osoitteen ja haetun lentoaseman koodin,
-eikä se tallenna niitä.</p>
+eikä se tallenna niitä. Sovellus hakee samasta palvelusta myös omat asetuksensa (rajapinta-avaimen)
+enintään muutaman tunnin välein; tässä pyynnössä ei lähetetä käyttäjän tietoja.</p>
 <table>
   <tr><th>Palvelu</th><th>Mihin</th><th>Mitä lähetetään</th></tr>
   <tr><td>Digitransit (HSL, Fintraffic, Waltti)</td><td>Pysäkit, aikataulut, osoitehaku, reittihaku</td><td>Hakusanat, pysäkki- ja linjatunnukset sekä koordinaatit yllä kuvatuissa hauissa</td></tr>
   <tr><td>Digitraffic (Fintraffic)</td><td>Junien aikataulut ja sijainnit</td><td>Asema- ja junatunnukset</td></tr>
   <tr><td>Digitransitin ja HSL:n MQTT-palvelut</td><td>Ajoneuvojen reaaliaikaiset sijainnit</td><td>Kartalla näkyvä alue (karkeina ruutuina)</td></tr>
   <tr><td>OpenFreeMap</td><td>Taustakartta</td><td>Kartalla näkyvän alueen karttaruudut</td></tr>
-  <tr><td>Perillen välityspalvelu (Finavian lentotiedot)</td><td>Lentoasemien lähdöt ja saapumiset, lentojen tunnistus kartalla</td><td>Lentoaseman koodi (esim. HEL)</td></tr>
+  <tr><td>Perillen välityspalvelu (Finavian lentotiedot, sovelluksen asetukset)</td><td>Lentoasemien lähdöt ja saapumiset, lentojen tunnistus kartalla, rajapinta-avaimen päivitys</td><td>Lentoaseman koodi (esim. HEL); asetushaussa ei mitään käyttäjän tietoja</td></tr>
   <tr><td>adsb.lol</td><td>Lentokoneiden reaaliaikaiset sijainnit (vain kun lentokoneet ovat kartalla näkyvissä)</td><td>Kartan keskipiste noin 10 km tarkkuudella ja hakusäde, tai haetun lennon kutsutunnus</td></tr>
 </table>
 <p>Kartalla näytetään vain lentoyhtiöiden reittilennot. Yksityiskoneita ei näytetä, koska niiden rekisteritunnuksesta voisi tunnistaa omistajan.</p>
@@ -87,7 +88,8 @@ Digitransit API and are not stored by the app. Settings, favourites and recent p
 The app fetches data directly from Digitransit, Digitraffic, the Digitransit/HSL real-time MQTT services, OpenFreeMap
 and adsb.lol (aircraft positions: approximate map area only, airline flights only), which see your IP address and requests.
 Flight timetables come from Finavia through Perille's own relay service (Perille.Api on Microsoft Azure), which sees your
-IP address and the airport code but stores nothing. Departure watches check the chosen departure in the background
+IP address and the airport code but stores nothing. The app also fetches its own settings (an API key) from the same service
+at most every few hours; that request contains no user data. Departure watches check the chosen departure in the background
 (stop and trip IDs only, no location) and show a notification. Contact: <strong><a href="mailto:at.fun@outlook.com">at.fun@outlook.com</a></strong></p>
 
 <h2 lang="en">Disclaimer</h2>
